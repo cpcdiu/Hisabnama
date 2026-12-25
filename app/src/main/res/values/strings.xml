@@ -154,7 +154,7 @@
     <string name="wCodeUnknown">Unknown</string>
     <string name="navWeatherTitle">Weather</string>
     <string name="navWeatherDesc">Live weather and a 7-day forecast for your city.</string>
-    <string name="weatherSub">Live conditions and 7-day forecast — free data from Open-Meteo.</string>
+    <string name="weatherSub">Live weather from Open-Meteo</string>
     <string name="weatherCityLabel">City</string>
     <string name="weatherCustomItem">— searched place —</string>
     <string name="weatherSearchLabel">Or search any place</string>

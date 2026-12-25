@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+walkthrough.md
+walkthrough.artifact.md
+*.artifact.md
+.artifacts/
+
