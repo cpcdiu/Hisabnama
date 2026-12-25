@@ -105,7 +105,6 @@ public class PriceChartView extends View {
             maxPrice = maxPrice * 1.1;
         }
 
-        // Draw horizontal grid lines & Y labels
         int steps = 4;
         for (int i = 0; i <= steps; i++) {
             float y = paddingTop + chartHeight - (chartHeight * i / steps);
@@ -131,7 +130,6 @@ public class PriceChartView extends View {
             }
             canvas.drawCircle(x, y, 8f, pointPaint);
 
-            // Draw date label for first, middle, last
             if (count <= 5 || i == 0 || i == count - 1 || i == count / 2) {
                 String dLabel = pt.getDate().length() >= 7 ? pt.getDate().substring(5) : pt.getDate();
                 canvas.drawText(dLabel, x - 25f, height - 15f, textPaint);

@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
 
-/** Adds one buy/sell record to the stock list. */
 public class StockEntryActivity extends AppCompatActivity {
     private EditText etDate, etBuy, etSell, etQty, etNote;
     private AutoCompleteTextView actCommodity;
@@ -97,7 +96,6 @@ public class StockEntryActivity extends AppCompatActivity {
         ds.stock.add(s);
         ds.save();
 
-        // Silently feed the buy price into priceHistory (same as the website); failures are ignored.
         List<PricePoint> one = new ArrayList<>();
         one.add(new PricePoint(s.getDate(), buy, "Normal"));
         ds.appendPrice(commodity, one, new Cb<Boolean>() {

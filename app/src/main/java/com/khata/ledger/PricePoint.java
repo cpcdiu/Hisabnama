@@ -3,7 +3,6 @@ package com.khata.ledger;
 import java.util.HashMap;
 import java.util.Map;
 
-/** One price observation (priceHistory/{slug} -> entries). */
 public class PricePoint {
     private String date = "";
     private double price = 0;
@@ -42,7 +41,6 @@ public class PricePoint {
         this.weather = weather;
     }
 
-    /** Field names match the website's Firestore documents exactly. */
     public Map<String, Object> toMap() {
         Map<String, Object> m = new HashMap<>();
         m.put("date", date);

@@ -3,7 +3,6 @@ package com.khata.ledger;
 import java.util.HashMap;
 import java.util.Map;
 
-/** A customer order entry (users/{uid}/data/app -> orderEntries). */
 public class Order {
     public static final String STATUS_RECEIVED = "Order Received";
     public static final String STATUS_PROCESSING = "Processing";

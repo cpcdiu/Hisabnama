@@ -182,7 +182,6 @@ public class PersonalFragment extends Fragment {
                     continue;
                 }
             } else {
-                // Search across ALL dates by Category, Label, Note, or Date (e.g. yyyy-mm-dd or yyyy-mm)
                 boolean matchesCategory = e.getCategory().toLowerCase(Locale.ROOT).contains(term);
                 boolean matchesLabel = Util.catLabel(requireContext(), e.getCategory()).toLowerCase(Locale.ROOT).contains(term);
                 boolean matchesNote = e.getNote().toLowerCase(Locale.ROOT).contains(term);

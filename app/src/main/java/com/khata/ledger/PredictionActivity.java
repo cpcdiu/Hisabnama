@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Statistical read of one commodity's price history (priceHistory/{slug}). */
 public class PredictionActivity extends AppCompatActivity {
     private Spinner spCommodity;
     private TextView btnBack, tvPrompt, tvVerdict, tvConfidence, tvLiveWeather;
@@ -201,7 +200,6 @@ public class PredictionActivity extends AppCompatActivity {
         weatherCard.setVisibility(View.VISIBLE);
     }
 
-    // ---------- live weather (Open-Meteo, no key) — shown for context only ----------
     private void fetchWeather() {
         new Thread(new Runnable() {
             @Override

@@ -233,7 +233,6 @@ public class StockFragment extends Fragment {
                 }).show();
     }
 
-    /** month -> {avg of buy price, count} for one commodity, from the user's own stock entries. */
     private Map<Integer, double[]> seasonalFor(String commodity) {
         List<PricePoint> pts = new ArrayList<>();
         for (Stock s : DataStore.get().stock) {

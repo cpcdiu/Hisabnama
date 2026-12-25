@@ -42,14 +42,12 @@ public class LoginActivity extends AppCompatActivity {
                     GoogleSignInAccount account = task.getResult(ApiException.class);
                     firebaseGoogle(account.getIdToken());
                 } catch (ApiException e) {
-                    // 12501 = the person closed the Google dialog, not an error
                     if (e.getStatusCode() != 12501) {
                         showError(getString(R.string.googleFailed) + " (" + e.getStatusCode() + ")");
                     }
                 }
             });
 
-    /** default_web_client_id is generated from google-services.json. */
     public static GoogleSignInClient googleClient(Context context) {
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(context.getString(R.string.default_web_client_id))
@@ -112,7 +110,6 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        // Already signed in? Go straight to the ledger.
         if (auth.getCurrentUser() != null) goMain();
     }
 

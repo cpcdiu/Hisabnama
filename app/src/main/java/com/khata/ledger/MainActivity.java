@@ -106,7 +106,6 @@ public class MainActivity extends AppCompatActivity {
         };
 
         if (DataStore.get().isLoaded()) {
-            // e.g. the screen was rotated or the language changed: data is already in memory
             ready(savedInstanceState == null);
         } else {
             loadData();
@@ -119,7 +118,6 @@ public class MainActivity extends AppCompatActivity {
         outState.putInt(STATE_TAB, currentTab);
     }
 
-    /** Loads the user's document once; the tabs read from DataStore afterwards. */
     private void loadData() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
@@ -183,7 +181,6 @@ public class MainActivity extends AppCompatActivity {
         tvShopName.setText(shop == null || shop.isEmpty() ? getString(R.string.appSub) : shop);
     }
 
-    /** Opens the Ledger tab already filtered to one customer (used by the overdue list). */
     public void showLedgerFor(String party) {
         currentTab = 1;
         LedgerFragment fragment = new LedgerFragment();
@@ -228,7 +225,6 @@ public class MainActivity extends AppCompatActivity {
         fragmentTransaction.commitAllowingStateLoss();
     }
 
-    /** Blue icon + label on a soft pill for the open tab, grey for the others. */
     private void highlight(int tab) {
         LinearLayout[] tabs = {navHome, navLedger, navStock, navPersonal, navProfile};
         int active = ContextCompat.getColor(this, R.color.brandBlue);

@@ -9,19 +9,17 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Port of the web app's prediction formula: score = seasonalDelta% * 0.6 + trend% * 0.4. */
 public class Predictor {
 
     public static class Result {
-        public String verdict = "stable";     // rise | fall | stable
-        public String confidence = "low";     // high | medium | low
+        public String verdict = "stable";
+        public String confidence = "low";
         public int dataPoints, nextMonth;
         public double avgThisMonth, seasonalDeltaPct, trendPct;
         public Double seasonalNextAvg;
-        public LinkedHashMap<String, double[]> weather = new LinkedHashMap<>(); // tag -> {avg, count}
+        public LinkedHashMap<String, double[]> weather = new LinkedHashMap<>();
     }
 
-    /** month -> {avg, count} */
     public static Map<Integer, double[]> seasonal(List<PricePoint> list) {
         Map<Integer, double[]> sum = new HashMap<>();
         for (PricePoint p : list) {

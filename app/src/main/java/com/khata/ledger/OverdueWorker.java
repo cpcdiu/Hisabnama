@@ -36,7 +36,7 @@ public class OverdueWorker extends Worker {
     public Result doWork() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
-            return Result.success(); // Do nothing if signed out
+            return Result.success();
         }
 
         final CountDownLatch latch = new CountDownLatch(1);

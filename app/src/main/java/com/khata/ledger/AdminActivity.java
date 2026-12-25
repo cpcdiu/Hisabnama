@@ -31,7 +31,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Admin-only (admins/{uid} must exist). Firestore rules still enforce this server-side. */
 public class AdminActivity extends AppCompatActivity {
     private TextView btnBack, tvStatus;
     private Button btnImportCsv, btnAddPoint;
@@ -149,7 +148,6 @@ public class AdminActivity extends AppCompatActivity {
         });
     }
 
-    // ---------- CSV import: Date, Commodity, Price, Weather ----------
     private static String[] splitCsv(String line) {
         String[] parts = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1);
         for (int i = 0; i < parts.length; i++) {

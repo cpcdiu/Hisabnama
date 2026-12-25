@@ -109,17 +109,14 @@ public class ExpenseChartView extends View {
         for (ChartItem item : items) {
             barPaint.setColor(item.isDebit ? redColor : blueColor);
 
-            // Draw label
             canvas.drawText(item.label, paddingLeft, y, textPaint);
 
-            // Draw value
             String valStr = "৳ " + Util.fmt(item.amount);
             float valWidth = valuePaint.measureText(valStr);
             canvas.drawText(valStr, width - paddingRight - valWidth, y, valuePaint);
 
             y += 18f;
 
-            // Draw progress bar
             float barWidth = (float) (availableWidth * (item.amount / max));
             barWidth = Math.max(20f, barWidth);
             rect.set(paddingLeft, y, paddingLeft + barWidth, y + barHeight);

@@ -3,7 +3,6 @@ package com.khata.ledger;
 import java.util.HashMap;
 import java.util.Map;
 
-/** A stock buy/sell record (users/{uid}/data/app -> stockEntries). */
 public class Stock {
     private double id = Util.newId();
     private String date = "";
@@ -72,7 +71,6 @@ public class Stock {
         this.note = note;
     }
 
-    /** Field names match the website's Firestore documents exactly. */
     public Map<String, Object> toMap() {
         Map<String, Object> m = new HashMap<>();
         m.put("id", id);

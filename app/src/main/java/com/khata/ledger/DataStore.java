@@ -15,12 +15,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Same Firestore layout as the web app:
- *   users/{uid}/data/app   -> entries, stockEntries, expenseEntries, partyContacts, shopName, updatedAt
- *   priceHistory/{slug}    -> commodity, entries[{date, price, weather}]
- *   admins/{uid}           -> existence = admin
- */
 public class DataStore {
     private static DataStore inst;
 
@@ -102,7 +96,6 @@ public class DataStore {
         });
     }
 
-    /** Debounced save of everything (same behaviour as the web app's pushToCloud). */
     public void save() {
         if (!loaded) return;
         dirty = true;
@@ -149,8 +142,6 @@ public class DataStore {
                 cb.on(t.isSuccessful() && t.getResult() != null && t.getResult().exists()));
     }
 
-    // ---------------- priceHistory ----------------
-
     public static class PriceCommodity {
         public String slug, commodity;
         public int count;
@@ -181,7 +172,6 @@ public class DataStore {
         });
     }
 
-    /** Calls back with null if the read failed (so callers never overwrite data by mistake). */
     public void getPriceEntries(String commodity, final Cb<List<PricePoint>> cb) {
         priceDoc(commodity).get().addOnCompleteListener(t -> {
             if (!t.isSuccessful()) { cb.on(null); return; }

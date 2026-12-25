@@ -141,7 +141,7 @@ public class ShareUtil {
         try {
             PdfDocument pdfDoc = new PdfDocument();
             int pageNum = 1;
-            PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(595, 842, pageNum).create(); // A4
+            PdfDocument.PageInfo pageInfo = new PdfDocument.PageInfo.Builder(595, 842, pageNum).create();
             PdfDocument.Page page = pdfDoc.startPage(pageInfo);
             Canvas canvas = page.getCanvas();
 
@@ -186,7 +186,6 @@ public class ShareUtil {
             canvas.drawLine(40, y, 555, y, linePaint);
             y += 24;
 
-            // Table headers
             canvas.drawText("Date", 40, y, boldPaint);
             canvas.drawText("Type", 120, y, boldPaint);
             canvas.drawText("Details", 200, y, boldPaint);

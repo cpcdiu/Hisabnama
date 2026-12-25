@@ -3,7 +3,6 @@ package com.khata.ledger;
 import java.util.HashMap;
 import java.util.Map;
 
-/** A personal-ledger entry (users/{uid}/data/app -> expenseEntries). */
 public class Expense {
     private double id = Util.newId();
     private String date = "";
@@ -63,7 +62,6 @@ public class Expense {
         this.note = note;
     }
 
-    /** Field names match the website's Firestore documents exactly. */
     public Map<String, Object> toMap() {
         Map<String, Object> m = new HashMap<>();
         m.put("id", id);

@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.TreeSet;
 
-/** New / edit a customer transaction. Pass EXTRA_ID to edit an existing entry. */
 public class EntryActivity extends AppCompatActivity {
     public static final String EXTRA_ID = "entry_id";
 
@@ -80,7 +79,6 @@ public class EntryActivity extends AppCompatActivity {
             }
         });
 
-        // find the entry being edited (ids are doubles, same as the website)
         if (getIntent().hasExtra(EXTRA_ID)) {
             double id = getIntent().getDoubleExtra(EXTRA_ID, -1);
             for (Ledger e : ds.entries) {
@@ -234,7 +232,6 @@ public class EntryActivity extends AppCompatActivity {
         }
         lastReceipt = e;
         Util.toast(this, getString(R.string.savedText));
-        // clear the form for the next entry, keep date and type, show the bill
         actParty.setText("");
         etPhone.setText("");
         actCommodity.setText("");
@@ -246,7 +243,6 @@ public class EntryActivity extends AppCompatActivity {
         renderReceipt();
     }
 
-    /** The "last entry" bill, so the shop can confirm the numbers before handing over cash. */
     private void renderReceipt() {
         receiptRows.removeAllViews();
         LinearLayout receiptActions = findViewById(R.id.btnShareReceiptPdf) != null ? (LinearLayout) findViewById(R.id.btnShareReceiptPdf).getParent() : null;

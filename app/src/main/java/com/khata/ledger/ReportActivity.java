@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
-/** Month-end report for the personal ledger: income vs expense and a breakdown by category. */
 public class ReportActivity extends AppCompatActivity {
     private Spinner spMonth;
     private View reportSummary;

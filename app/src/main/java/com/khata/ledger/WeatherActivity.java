@@ -43,18 +43,71 @@ public class WeatherActivity extends AppCompatActivity {
     private static final String CURRENT_FIELDS = "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m";
     private static final String DAILY_FIELDS = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max";
 
-    // same order as the weatherCities array in strings.xml: {latitude, longitude}
     private static final double[][] CITY_COORDS = {
-            {23.8103, 90.4125},
-            {22.3569, 91.7832},
-            {22.8456, 89.5403},
-            {24.3745, 88.6042},
-            {24.8949, 91.8687},
+            {22.6516, 89.7859},
+            {22.1958, 92.2182},
+            {22.1570, 90.1259},
             {22.7010, 90.3535},
-            {25.7439, 89.2752},
-            {24.7471, 90.4203},
+            {22.6859, 90.6482},
+            {24.8465, 89.3770},
+            {23.9571, 91.1119},
+            {23.2333, 90.6667},
+            {22.3569, 91.7832},
+            {23.6402, 88.8418},
             {23.4607, 91.1809},
             {21.4272, 92.0058},
+            {23.8103, 90.4125},
+            {25.6217, 88.6355},
+            {23.6071, 89.8406},
+            {23.0159, 91.3976},
+            {25.3288, 89.5413},
+            {24.0023, 90.4267},
+            {23.0051, 89.8266},
+            {24.3750, 91.4167},
+            {24.9375, 89.9375},
+            {23.1667, 89.2167},
+            {22.6406, 90.1987},
+            {23.5450, 89.1726},
+            {25.1017, 89.0267},
+            {23.1192, 91.9846},
+            {22.8456, 89.5403},
+            {24.4449, 90.7766},
+            {25.8054, 89.6362},
+            {23.9013, 89.1204},
+            {22.9425, 90.8411},
+            {25.9167, 89.4500},
+            {23.1641, 90.1897},
+            {23.4873, 89.4199},
+            {23.8644, 90.0047},
+            {23.7622, 88.6318},
+            {24.4829, 91.7774},
+            {23.5422, 90.5305},
+            {24.7471, 90.4203},
+            {24.7936, 88.9318},
+            {23.1725, 89.5126},
+            {23.6238, 90.5000},
+            {23.9193, 90.7176},
+            {24.4102, 89.0076},
+            {24.5965, 88.2775},
+            {24.8709, 90.7279},
+            {25.9317, 88.8560},
+            {22.8696, 91.0991},
+            {24.0063, 89.2500},
+            {26.3333, 88.5667},
+            {22.3596, 90.3299},
+            {22.5841, 89.9720},
+            {23.7574, 89.6444},
+            {24.3745, 88.6042},
+            {22.6533, 92.1753},
+            {25.7439, 89.2752},
+            {22.7185, 89.0705},
+            {23.2423, 90.3541},
+            {25.0205, 90.0153},
+            {24.4534, 89.7008},
+            {25.0658, 91.3950},
+            {24.8949, 91.8687},
+            {24.2513, 89.9167},
+            {26.0333, 88.4667}
     };
 
     private Spinner spCity;
@@ -97,7 +150,6 @@ public class WeatherActivity extends AppCompatActivity {
             }
         });
 
-        // first item is the searched place, the rest are the cities from strings.xml
         final String[] cities = getResources().getStringArray(R.array.weatherCities);
         List<String> items = new ArrayList<>();
         items.add(getString(R.string.weatherCustomItem));
@@ -154,7 +206,6 @@ public class WeatherActivity extends AppCompatActivity {
         return isFinishing() || isDestroyed();
     }
 
-    // tapping the error message tries the same place again
     private void reload() {
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         String[] cities = getResources().getStringArray(R.array.weatherCities);
@@ -370,7 +421,6 @@ public class WeatherActivity extends AppCompatActivity {
         }
         forecastCard.setVisibility(days.isEmpty() ? View.GONE : View.VISIBLE);
 
-        // one practical line for the shop: rain coming or a very hot day
         if (maxRain >= 60) {
             tvHint.setText(R.string.weatherHintRain);
             tvHint.setVisibility(View.VISIBLE);
@@ -382,7 +432,6 @@ public class WeatherActivity extends AppCompatActivity {
         }
     }
 
-    // weather code from Open-Meteo -> text in strings.xml
     private int weatherText(int code) {
         switch (code) {
             case 0: return R.string.wCodeClear;

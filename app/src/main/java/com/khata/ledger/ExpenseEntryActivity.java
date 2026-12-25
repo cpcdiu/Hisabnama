@@ -17,7 +17,6 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Add or edit one personal-ledger entry. The category decides debit (expense) or credit (income). */
 public class ExpenseEntryActivity extends AppCompatActivity {
     public static final String EXTRA_ID = "expense_id";
 

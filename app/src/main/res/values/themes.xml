@@ -1,18 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme: white surfaces, blue brand, Plus Jakarta Sans. -->
     <style name="Base.Theme.Khata" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/brandBlue</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSurface">@color/surface</item>
         <item name="android:windowBackground">@color/surface</item>
         <item name="android:statusBarColor">@color/brandBlue</item>
-        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
-        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
     </style>
 
     <style name="Theme.Khata" parent="Base.Theme.Khata" />
 
-    <!-- Base style for Khata custom styles -->
     <style name="Khata" />
 
     <style name="Khata.Label">

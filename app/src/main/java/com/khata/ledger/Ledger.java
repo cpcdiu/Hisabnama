@@ -3,7 +3,6 @@ package com.khata.ledger;
 import java.util.HashMap;
 import java.util.Map;
 
-/** A customer / party transaction (users/{uid}/data/app -> entries). */
 public class Ledger {
     private double id = Util.newId();
     private String date = "";
@@ -108,7 +107,6 @@ public class Ledger {
         this.note = note;
     }
 
-    /** Field names match the website's Firestore documents exactly. */
     public Map<String, Object> toMap() {
         Map<String, Object> m = new HashMap<>();
         m.put("id", id);

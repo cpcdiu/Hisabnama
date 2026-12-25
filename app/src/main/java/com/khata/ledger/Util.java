@@ -20,10 +20,8 @@ import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 
-/** Small helpers shared by every screen. */
 public class Util {
 
-    /** Personal-ledger categories: name (stored in Firestore) -> "credit" / "debit". Order = dropdown order. */
     public static final LinkedHashMap<String, String> CATS = new LinkedHashMap<>();
 
     static {
@@ -79,7 +77,6 @@ public class Util {
         return String.format(Locale.US, "%,.2f", n);
     }
 
-    /** Number without trailing zeros, for filling edit boxes. */
     public static String plain(double n) {
         if (n == Math.rint(n) && Math.abs(n) < 1e15) return String.valueOf((long) n);
         return new BigDecimal(n).setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
@@ -111,11 +108,6 @@ public class Util {
         }
     }
 
-    /**
-     * Calculates customer's balance due = totalDebit - totalCredit.
-     * Positive = customer owes money (Due).
-     * Negative = customer overpaid (Advance).
-     */
     public static double getPartyBalanceDue(java.util.List<Ledger> entries, String party) {
         if (entries == null || party == null) return 0;
         double debit = 0, credit = 0;
@@ -131,10 +123,6 @@ public class Util {
         return debit - credit;
     }
 
-    /**
-     * Uses FIFO allocation: applies total credits to oldest debits first.
-     * Returns days since the oldest unpaid debit, or 0 if no unpaid debit exists.
-     */
     public static long getPartyOverdueDays(java.util.List<Ledger> entries, String party) {
         if (entries == null || party == null) return 0;
 
@@ -153,7 +141,6 @@ public class Util {
 
         if (partyEntries.isEmpty()) return 0;
 
-        // Sort debits chronologically (oldest first)
         java.util.Collections.sort(partyEntries, (x, y) -> {
             int c = x.getDate().compareTo(y.getDate());
             return c != 0 ? c : Double.compare(x.getId(), y.getId());
@@ -183,7 +170,6 @@ public class Util {
         Toast.makeText(c, s, Toast.LENGTH_SHORT).show();
     }
 
-    /** Category name stored in Firestore -> label in the current language. */
     public static String catLabel(Context c, String name) {
         String[] labels = c.getResources().getStringArray(R.array.categories);
         int i = 0;
@@ -221,7 +207,6 @@ public class Util {
         }
     }
 
-    /** Makes an EditText open a date picker and hold a yyyy-MM-dd value. */
     public static void dateField(final Context c, final EditText e, String initial) {
         e.setFocusable(false);
         e.setText(initial);
@@ -261,7 +246,6 @@ public class Util {
         });
     }
 
-    /** Fills one view_summary block (three cells: credit / debit / net). */
     public static void bindSummary(View root, String l1, String l2, String l3, double credit, double debit, double net) {
         ((TextView) root.findViewById(R.id.tvSumCreditLabel)).setText(l1);
         ((TextView) root.findViewById(R.id.tvSumDebitLabel)).setText(l2);
@@ -273,7 +257,6 @@ public class Util {
         tvNet.setTextColor(androidx.core.content.ContextCompat.getColor(root.getContext(), net < 0 ? R.color.debitRed : R.color.textPrimary));
     }
 
-    /** Spinner with plain text rows. */
     public static void setItems(Context c, Spinner spinner, java.util.List<String> items) {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(c, android.R.layout.simple_spinner_item, items);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -297,7 +280,6 @@ public class Util {
         view.setAdapter(new ArrayAdapter<>(c, android.R.layout.simple_dropdown_item_1line, items));
     }
 
-    /** Adds a label/value row (item_kv) to a container and returns it. */
     public static View addKv(android.view.LayoutInflater inflater, android.view.ViewGroup parent, String label, String value, int color) {
         View row = inflater.inflate(R.layout.item_kv, parent, false);
         ((TextView) row.findViewById(R.id.tvLabel)).setText(label);

@@ -160,7 +160,6 @@ public class LedgerFragment extends Fragment {
         refreshAll();
     }
 
-    /** Rebuilds the two filter spinners (new parties may have been added) and the list. */
     private void refreshAll() {
         DataStore ds = DataStore.get();
         TreeSet<String> parties = new TreeSet<>();
@@ -207,7 +206,6 @@ public class LedgerFragment extends Fragment {
             base.add(e);
         }
 
-        // running balance is computed oldest -> newest, the list shows newest first
         List<Ledger> chrono = new ArrayList<>(base);
         Collections.sort(chrono, (x, y) -> {
             int c = x.getDate().compareTo(y.getDate());
@@ -225,7 +223,6 @@ public class LedgerFragment extends Fragment {
         rvLedger.setVisibility(shown.isEmpty() ? View.GONE : View.VISIBLE);
         tvEmptyLedger.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
 
-        // party statement
         if (!ALL.equals(partyFilter)) {
             double c = 0, d = 0;
             for (Ledger e : base) {
@@ -277,7 +274,6 @@ public class LedgerFragment extends Fragment {
             stmtCard.setVisibility(View.GONE);
         }
 
-        // this-month totals (all entries, like the website)
         String month = Util.today().substring(0, 7);
         double c = 0, d = 0;
         for (Ledger e : ds.entries) {
