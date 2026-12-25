@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "907759785389-dv2ofgur8gjdil7rj7hvdns0l1e3873q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.khata.ledger",
+            "certificate_hash": "015b8d0ecbc5fae7464ae8b0988a11d258ea1b55"
+          }
+        },
+        {
           "client_id": "907759785389-d3r24qh0cj0mjdvgcqm1e4v4ipabciv5.apps.googleusercontent.com",
           "client_type": 3
         }
